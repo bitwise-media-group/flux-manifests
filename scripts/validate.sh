@@ -60,7 +60,7 @@ AWS_VARS="$(env_var_names "$ROOT/tests/aws.env" "$ROOT/tests/aws.keyed.env")"
 GOOGLE_VARS="$(env_var_names "$ROOT/tests/google.env" "$ROOT/tests/google.keyed.env")"
 
 in_set() { # in_set <name> <newline-separated-set>
-  printf '%s\n' "$2" | grep -qx "$1"
+  grep -qx -- "$1" <<<"$2"
 }
 
 # Scalar values across every document of a multi-document file, minus
